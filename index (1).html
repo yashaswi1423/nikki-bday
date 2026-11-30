@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Nikki 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5f8;--card:#fff;--tx:#3a2230;--mu:#8a6a7a;--ac:#ff5c8a;--ac2:#ffb347;--bd:#ffd3e0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;margin:0}
+
+/* Gift screen */
+#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:linear-gradient(160deg,var(--ac),var(--ac2));color:#fff}
+#gate h1{font-size:clamp(2rem,8vw,3.5rem)}
+.gift{font-size:5rem;cursor:pointer;background:none;border:0;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+#site{display:none}
+
+/* Hero */
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:12px}
+.hero h1{font-size:clamp(2.4rem,10vw,4.5rem);color:var(--ac)}
+.hero p{color:var(--mu);max-width:30ch}
+.down{font-size:2rem;animation:bob 1.6s infinite}
+
+/* Sections + photos */
+section{max-width:960px;margin:0 auto;padding:48px 16px}
+section h2{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--ac);margin-bottom:6px}
+.sub{color:var(--mu);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ph{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 10px 14px;box-shadow:0 6px 18px rgba(255,92,138,.15);transition:transform .3s,opacity .6s;opacity:0;transform:translateY(24px)}
+.ph.in{opacity:1;transform:none}
+.ph:nth-child(odd){rotate:-1.5deg}
+.ph:nth-child(even){rotate:1.5deg}
+.ph:hover{transform:scale(1.04);rotate:0deg}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--bg)}
+.ph p{margin:10px 0 0;font-size:.9rem}
+
+/* Note */
+.msg{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:28px 22px;max-width:620px;margin:0 auto;line-height:1.7}
+.cake{font-size:4rem;cursor:pointer;background:none;border:0}
+#wish{min-height:2em;color:var(--ac);font-weight:600;margin-top:8px}
+footer{padding:36px 16px;color:var(--mu);font-size:.9rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- GIFT SCREEN -->
+<div id="gate">
+  <h1>Hey Nikki… 💌</h1>
+  <p>Someone made something special just for you.</p>
+  <button class="gift" id="open" aria-label="Open the surprise">🎁</button>
+  <p>Tap the gift to open</p>
+</div>
+
+<div id="site">
+  <div class="hero">
+    <h1>Happy Birthday,<br>Nikki! 🎂</h1>
+    <p>A little trip through all the moments that made you, you.</p>
+    <div class="down">⬇️</div>
+  </div>
+
+  <!--
+  ========================================================
+  HOW TO ADD PHOTOS
+  1. Make a folder called "photos" next to this index.html
+  2. Put your pictures inside it
+  3. Change the file names in the src="photos/..." below
+     (or rename your pictures to match them)
+  To add more photos: copy one whole <div class="ph">...</div> block.
+  To remove one: delete its block.
+  ========================================================
+  -->
+
+  <!-- ===== CHILDHOOD ===== -->
+  <section>
+    <h2>Little You 👶</h2>
+    <p class="sub">Where the story began</p>
+    <div class="grid">
+      <div class="ph"><img src="1.jpeg" alt="Childhood photo 1"><p>Cutest kid ever</p></div>
+      <div class="ph"><img src="2.jpeg" alt="Childhood photo 2"><p>Those tiny cheeks</p></div>
+      <div class="ph"><img src="3.jpeg" alt="Childhood photo 3"><p>Always smiling</p></div>
+      <div class="ph"><img src="4.jpeg" alt="Childhood photo 4"><p>Childhood magic</p></div>
+    </div>
+  </section>
+
+  <!-- ===== SOLO PICS ===== -->
+  <section>
+    <h2>Just You 🌸</h2>
+    <p class="sub">Shining all on your own</p>
+    <div class="grid">
+      <div class="ph"><img src="5.jpeg" alt="Solo photo 1"><p>Main character energy</p></div>
+      <div class="ph"><img src="6.jpeg" alt="Solo photo 2"><p>That smile</p></div>
+      <div class="ph"><img src="7.jpeg" alt="Solo photo 3"><p>Pretty as ever</p></div>
+      <div class="ph"><img src="8.jpeg" alt="Solo photo 4"><p>Pure vibes</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FAMILY ===== -->
+  <section>
+    <h2>Family 👨‍👩‍👧</h2>
+    <p class="sub">The people who love you most</p>
+    <div class="grid">
+      <div class="ph"><img src="9.jpeg" alt="Family photo 1"><p>Mom &amp; Dad</p></div>
+      <div class="ph"><img src="10.jpeg" alt="Family photo 2"><p>Family time</p></div>
+      <div class="ph"><img src="11.jpeg" alt="Family photo 3"><p>Festival vibes</p></div>
+      <div class="ph"><img src="12.jpeg" alt="Family photo 4"><p>Home sweet home</p></div>
+    </div>
+  </section>
+
+  <!-- ===== BOYFRIEND ===== -->
+  <section>
+    <h2>Your Person 💕</h2>
+    <p class="sub">Love, laughter and everything in between</p>
+    <div class="grid">
+      <div class="ph"><img src="13.jpeg" alt="Couple photo 1"><p>First memory</p></div>
+      <div class="ph"><img src="14.jpeg" alt="Couple photo 2"><p>Date day</p></div>
+      <div class="ph"><img src="15.jpeg" alt="Couple photo 3"><p>Favourite moment</p></div>
+      <div class="ph"><img src="16.jpeg" alt="Couple photo 4"><p>Forever</p></div>
+    </div>
+  </section>
+
+  <!-- ===== FRIENDS ===== -->
+  <section>
+    <h2>Your Besties 👯‍♀️</h2>
+    <p class="sub">The ones who made life more fun</p>
+    <div class="grid">
+      <div class="ph"><img src="17.jpeg" alt="Friends photo 1"><p>Squad goals</p></div>
+      <div class="ph"><img src="18.jpeg" alt="Friends photo 2"><p>Crazy nights</p></div>
+      <div class="ph"><img src="19.jpeg" alt="Friends photo 3"><p>Trips together</p></div>
+      <div class="ph"><img src="20.jpeg" alt="Friends photo 4"><p>Always laughing</p></div>
+    </div>
+  </section>
+
+  <!-- ===== WISH ===== -->
+  <section>
+    <h2>Make a wish ✨</h2>
+    <p class="sub">Tap the cake</p>
+    <button class="cake" id="cake" aria-label="Make a wish">🎂</button>
+    <div id="wish"></div>
+  </section>
+
+  <!-- ===== NOTE ===== -->
+  <section>
+    <div class="msg">
+      <h2>Nikki, this is for you 💖</h2>
+      <p>Thank you so much for coming into my life, Nikki maa. 🥹<br><br>
+      Seriously, I’m telling you today: in so many situations, if you weren’t there, trust me, even I wouldn’t be here. Thank you for always being by my side. Thank you so much for everything, maa.<br><br>
+      I’m so lucky to have a friend and a sister like you. 💖<br><br>
+      <b>Many more happy returns of the day, maa! 🎂🎉</b></p>
+      <p>— With all my love ❤️</p>
+    </div>
+  </section>
+
+  <footer>Made with love, just for you 🎈</footer>
+</div>
+
+<script>
+// Fade-in photos on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
+document.querySelectorAll('.ph').forEach(function(p){io.observe(p)});
+
+// Confetti
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function boom(x,y,n){for(var i=0;i<n;i++)P.push({x:x,y:y,vx:(Math.random()-.5)*12,vy:Math.random()*-12-2,r:Math.random()*6+3,c:'hsl('+Math.random()*360+',90%,60%)',l:120})}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*1.6)});requestAnimationFrame(loop)})();
+
+// Open the gift
+document.getElementById('open').onclick=function(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('site').style.display='block';
+  boom(innerWidth/2,innerHeight/2,200);
+  setTimeout(function(){boom(innerWidth*.2,innerHeight*.5,100);boom(innerWidth*.8,innerHeight*.5,100)},400);
+  scrollTo(0,0);
+};
+
+// Wish cake
+var wishes=["Your wish is on its way ✨","May every dream come true 🌟","This year is going to be amazing 💫","Wish granted… love is coming 💖"];
+document.getElementById('cake').onclick=function(e){
+  document.getElementById('wish').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+  boom(e.clientX,e.clientY,120);
+};
+</script>
+</body>
+</html>
